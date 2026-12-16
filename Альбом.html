@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Химки · Маяк — Д1 · Вид на уровне глаз</title>
+<style>
+:root{--paper:#f9f6f0;--ink:#252727;--wine:#782d43;--muted:#625e58;--hair:#d6cfc4;
+font:16px/1.48 "Segoe UI Variable","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,figure,h1,h2,p{margin:0}
+[hidden]{display:none!important}
+body:has(dialog[open]){overflow:hidden}
+a,button{color:inherit;text-decoration:none}
+button{appearance:none;font:inherit;cursor:pointer;background:none;border:0;padding:0}
+button,a,input{touch-action:manipulation}
+:focus-visible{outline:3px solid #ae7659;outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(92%,1640px);margin:auto}
+header,nav,.brand,.line,.controls,.pager,.bar,.menu,footer{display:flex;align-items:center}
+header,footer,.line,.bar{justify-content:space-between}
+header,footer{padding:20px 0;gap:12px;font-size:14px}
+header{border-bottom:1px solid var(--hair)}
+.brand{font-weight:600;letter-spacing:.03em;gap:14px}
+.mark{color:var(--wine);font:normal 24px/1 Georgia,serif;letter-spacing:-.06em;border-right:1px solid var(--hair);padding-right:15px}
+nav{gap:24px}
+.tour{color:var(--wine);font-weight:600}
+.measures{margin-top:28px;border-top:1px solid var(--hair);padding-top:16px;font-size:14px}
+.measures>span{color:var(--muted);font-size:12px;display:block;line-height:1.45}
+.meters{display:flex;gap:32px;margin:6px 0 13px;color:var(--wine)}
+.meters b{font:400 32px/1.2 Georgia,serif}
+.meters small{display:block;color:var(--muted);font-size:13px}
+@media(max-width:880px){.measures{grid-column:1/-1;order:5;margin-top:8px}.meters{gap:54px}}
+@media(max-width:480px){.brand{font-size:0;gap:0!important}.mark{border:0;padding-right:0!important}.overline{font-size:10px}}
+@media(min-width:881px) and (max-height:740px){.intro{margin-top:18px}.measures{margin-top:12px;padding-top:8px}.meters{margin:4px 0 6px}.meters b{font-size:24px}h1{margin-bottom:19px}}
+nav a:hover,footer a:hover,.photo:hover strong{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,23vw,350px);gap:clamp(26px,4vw,70px);
+align-items:center;margin:clamp(22px,3vw,50px) auto clamp(46px,6vw,90px)}
+.sidebar{grid-column:2;grid-row:1}
+.overline,.index{font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--wine)}
+h1,h2{font:normal clamp(38px,3.75vw,64px)/1.04 Georgia,serif;letter-spacing:-.043em;text-wrap:balance}
+h1{margin:14px 0 30px}
+.angles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:20px}
+.angles button{min-height:42px;padding:7px 4px;border:1px solid var(--hair);border-radius:5px;font-size:14px}
+.angles button:hover{border-color:var(--wine)}
+.angles button[aria-pressed=true]{border-color:var(--wine);background:#f4e7e9;color:var(--wine);font-weight:600}
+.modes{display:flex;gap:4px;background:#ebe5dc;border-radius:7px;padding:4px}
+.modes button{flex:auto;padding:9px 4px;border-radius:5px;font-size:14px}
+.modes button[aria-pressed=true]{background:var(--wine);color:#fff}
+.modes button:hover:not([aria-pressed=true]){background:#f7f2eb}
+.guide,.note,footer{font-size:14px;color:var(--muted)}
+.guide{margin:16px 0;text-wrap:pretty}
+.controls{flex-wrap:wrap;gap:16px}
+.controls button{font-size:14px;font-weight:600;border-bottom:1px solid var(--hair);padding:5px 0;color:var(--wine)}
+.controls button:hover{border-color:currentColor}
+.stage{grid-column:1;grid-row:1;min-width:0;position:relative;user-select:none;width:100%;margin:auto;
+max-width:calc(var(--r,1.5) * max(460px, 100svh - 156px))}
+.pair{width:100%;position:relative;aspect-ratio:var(--ratio);overflow:hidden}
+.pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pair img:first-child{z-index:1;clip-path:inset(0 calc(100% - var(--edge,50%)) 0 0)}
+.grip{position:absolute;inset:0 auto 0 var(--edge,50%);width:2px;background:#fff;transform:translateX(-50%);
+pointer-events:none;z-index:2;box-shadow:0 0 4px #220c0a52}
+.grip span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--paper);
+color:var(--wine);display:grid;place-items:center;border-radius:50%;width:42px;height:42px;box-shadow:0 2px 8px #220c0a33}
+.stage input{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;
+opacity:0;touch-action:pan-y;cursor:ew-resize;z-index:3;direction:ltr}
+.stage input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.stage input::-moz-range-thumb{width:1px;height:100%;border:none}
+.stage:has(input:focus-visible){outline:3px solid var(--wine);outline-offset:5px}
+.line{border-top:1px solid var(--hair);padding:26px 0;gap:10px;align-items:baseline}
+h2{font-size:clamp(32px,3vw,48px)}
+.grid{display:grid;gap:44px}
+.spread{display:grid;grid-template-columns:var(--cols);align-items:start;gap:clamp(18px,2.4vw,44px)}
+.spread:has(:only-child.photo){grid-template-columns:1fr;justify-items:center}
+.spread .photo:only-child img{max-height:78svh}
+.photo{display:block;cursor:zoom-in}
+.photo img{width:100%;object-fit:contain}
+figcaption{display:flex;align-items:baseline;gap:14px;margin-top:13px}
+strong{font-weight:600}
+.note{display:block;margin-top:3px;text-wrap:pretty}
+footer{margin-top:55px;border-top:1px solid var(--hair)}
+dialog{background:#1c1b1a;color:#fffaf2;border:0;padding:0;margin:0;width:100vw;max-width:none;
+height:100vh;height:100dvh;max-height:none;overflow:hidden}
+dialog::backdrop{background:#1c1b1a}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bar{gap:14px;padding:12px clamp(14px,3.4vw,56px);font-size:14px}
+.bar:nth-child(1){border-bottom:1px solid #ffffff25}
+.bar:last-child{border-top:1px solid #ffffff25}
+.menu{gap:18px}
+.menu a,.menu button,.pager button{display:inline-grid;place-items:center;min-height:40px}
+.menu a:hover,.menu button:hover,.pager button:hover{color:#edba97}
+.pager{gap:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pager button{width:40px;border:1px solid #ffffff50;border-radius:50%}
+.viewer{overflow:auto;min-height:0;display:flex;overscroll-behavior:contain;outline-offset:-3px}
+.viewer img{cursor:zoom-in;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;margin:auto;flex:none}
+.viewer.zoom img{cursor:zoom-out;max-width:none;max-height:none}
+.bar .note{color:#d8d0c6;max-height:6em;overflow:auto}
+.bar svg{display:block;flex-shrink:0}
+@media(max-width:880px){
+ .intro{display:flex;flex-direction:column;gap:18px;align-items:stretch}
+ .sidebar{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px 24px}
+ .sidebar .overline{display:none}
+ h1{grid-column:1/-1;margin:0 0 5px}
+ .angles,.guide{margin:0}
+ .guide{font-size:13px}.controls{justify-content:end}
+ .stage{max-width:none}
+}
+@media(max-width:630px){
+ .wrap{width:92%}header,footer{font-size:13px;padding:16px 0}.brand{gap:10px}.mark{padding-right:10px;font-size:20px}
+ nav{gap:12px}header nav a:first-child{display:none}
+ .intro{margin-top:22px;gap:14px}.sidebar{display:contents}h1{font-size:clamp(27px,8vw,38px)}
+ .angles{gap:6px}.angles button{min-height:44px}
+ .stage{order:1}.modes{order:2}.guide{order:3}.controls{order:4;justify-content:start}
+ .grid,.spread{grid-template-columns:1fr;gap:28px}
+ .line{padding:20px 0}.line .overline{display:none}
+ .grip span{width:36px;height:36px}.bar{padding:7px 12px;font-size:13px}
+ .menu{gap:12px}.menu span{display:none}.pager{gap:7px}.brandSmall{display:none}
+ .bar:first-child{justify-content:flex-end}.bar:last-child{flex-direction:column;gap:6px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+ .bar .note{font-size:13px;max-height:4.5em}.bar:last-child>div:first-child{text-align:center}
+}
+@media(max-height:520px){.bar{padding:3px 14px}.bar .note{display:none}.bar:last-child{flex-direction:row}}
+@media print{header nav,footer,.intro,dialog,.line{display:none!important}.grid,.spread{display:block}figure{break-inside:avoid;break-after:page}.photo img{max-height:80vh}body{background:white}}
+.chapters{position:sticky;top:0;z-index:4;justify-content:space-between;gap:16px;background:var(--paper);
+ border-block:1px solid var(--hair);padding:0;min-height:56px;font-size:15px}
+.jump{display:flex;align-items:stretch;gap:clamp(19px,2.5vw,46px)}
+.jump a{padding:17px 0 15px;display:block;white-space:nowrap;border-bottom:2px solid transparent}
+.jump a[aria-current=location]{color:var(--wine);border-bottom-color:var(--wine)}
+.jump a:hover{text-decoration:none}
+.back{color:var(--wine);white-space:nowrap;font-size:14px;font-weight:600}
+.chapter{scroll-margin-top:64px}
+.chapter .line{border:0;padding:34px 0 26px}
+.chapter+.chapter{margin-top:54px;border-top:1px solid var(--hair)}
+.range{font-size:14px;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--wine)}
+select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--hair);border-radius:6px;
+ padding:7px 11px;min-height:38px;max-width:100%;cursor:pointer}
+#where{display:none}
+#fullGroup{background:#1c1b1a;color:#fff8ee;border-color:#ffffff4a;color-scheme:dark}
+@media(max-width:1200px){
+ .jump{display:none}#where{display:block;width:clamp(180px,40vw,290px);font-size:16px}
+ .chapters{min-height:58px;gap:10px}.chapter .line{padding:25px 0 20px}
+ .chapter+.chapter{margin-top:32px}
+}
+@media(max-width:630px){
+ .bar:first-child{justify-content:space-between;gap:8px}
+ #fullGroup{font-size:13px;min-width:0;max-width:44vw;padding:5px}
+ .menu{flex-shrink:0;gap:10px}
+}
+@media(max-width:450px){
+ .bar:first-child{flex-wrap:wrap;padding:5px 12px 7px;gap:2px}
+ .bar:first-child #fullGroup{width:100%;max-width:none;min-height:30px}
+ .bar:first-child .menu{width:100%;justify-content:space-between}
+ .menu button,.menu a{min-height:32px}
+}
+@media print{.chapters{display:none}.chapter+.chapter{margin-top:0;border:0}}
+.seats{margin-top:30px;border-top:1px solid var(--hair);padding-top:27px}
+.seats>div{display:grid;grid-template-columns:1fr 1fr;gap:4%}
+.seats h3{font:400 clamp(20px,1.8vw,29px)/1.16 Georgia,serif;margin:0 0 15px}
+.seats figure:last-child h3{color:var(--wine)}
+.seats p{font-size:15px;color:var(--muted);line-height:1.6}.seats b{color:var(--ink);white-space:nowrap}
+.seats>p{margin-top:25px;max-width:90ch;font-size:14px}
+@media(max-width:760px){.seats>div{grid-template-columns:1fr;gap:26px}.seats p{font-size:14px}header{flex-wrap:wrap}header nav{justify-content:space-between;width:100%;gap:10px}header nav a:first-child{display:none}}
+@media(max-width:375px){header nav{font-size:12px;flex-wrap:wrap}}
+</style></head>
+<body id="top"><div class="wrap">
+<header><div class="brand"><span class="mark">Д1</span>Химки · Маяк</div>
+<nav aria-label="Альбом"><a href="#compare">Сравнение</a><a href="Маршрут.html" class="tour">Маршрут</a><a href="Панорама.html" class="tour">Панорама 360°</a><a href="#gallery">Ракурсы ↓</a></nav></header>
+<main>
+<section class="intro" id="compare" aria-label="Сравнение двух положений кровати">
+ <div class="sidebar">
+  <div class="overline">Шкаф-кровать · 180 × 200 см</div>
+  <h1>Гостиная и спальня</h1>
+  <div class="angles" role="group" aria-label="Выбор ракурса">
+   <button aria-pressed="true" aria-controls="angle-0" aria-keyshortcuts="1">От кухни</button><button aria-pressed="false" aria-controls="angle-1" aria-keyshortcuts="2">От кабинета</button><button aria-pressed="false" aria-controls="angle-2" aria-keyshortcuts="3">Из прихожей</button><button aria-pressed="false" aria-controls="angle-3" aria-keyshortcuts="4">Из кресла</button>
+  </div>
+  <div class="modes" role="group" aria-label="Положение кровати">
+   <button data-x="100" aria-pressed="false">Диван</button>
+   <button data-x="50" aria-pressed="true">Сравнить</button>
+   <button data-x="0" aria-pressed="false">Кровать</button>
+  </div>
+  <p class="guide" id="guide">Передвигайте границу мышью, пальцем или клавишами ← и →.</p>
+  <div class="controls" aria-live="polite"><button>Диван ↗</button><button>Кровать ↗</button></div>
+  <div class="measures"><div>Проход до тумбы</div>
+    <div class="meters"><span><b>201,5</b> см<small>с диваном</small></span><span><b>94</b> см<small>с кроватью</small></span></div>
+    <span>По модели при ширине комнаты 353,5 см. Перед заказом мебели нужен обмер.</span>
+  </div>
+ </div>
+ <div class="stage">
+  <div class="pair" id="angle-0" data-left="0" data-right="1" data-evening="0" style="--ratio:1.30968622"><img src="01.png" alt="Диван со стороны кухни" width="1920" height="1466" loading="eager" draggable="false"><img src="02.png" alt="Кровать со стороны кухни" width="1920" height="1466" loading="eager" draggable="false"></div><div class="pair" id="angle-1" data-left="2" data-right="3" data-evening="0" style="--ratio:1.30968622" hidden><img src="03.png" alt="Вечер у окна" width="1920" height="1466" loading="eager" draggable="false"><img src="04.png" alt="Спальня с видом на кухню" width="1920" height="1466" loading="eager" draggable="false"></div><div class="pair" id="angle-2" data-left="10" data-right="11" data-evening="0" style="--ratio:1.36044362" hidden><img src="33.png" alt="Из прихожей в гостиную" width="1472" height="1082" loading="eager" draggable="false"><img src="50.png" alt="Из прихожей в спальню" width="1472" height="1082" loading="eager" draggable="false"></div><div class="pair" id="angle-3" data-left="17" data-right="18" data-evening="1" style="--ratio:1.44881890" hidden><img src="38.png" alt="Поворот из кресла к окну" width="1472" height="1016" loading="eager" draggable="false"><img src="39.png" alt="Из кресла вечером" width="1472" height="1016" loading="eager" draggable="false"></div>
+  <div class="grip" aria-hidden="true"><span>
+   <svg width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m8-10 5 5-5 5"/></svg>
+  </span></div>
+  <input type="range" min="0" max="100" step="1" value="50" aria-label="Доля вида с диваном" aria-describedby="guide">
+ </div>
+</section>
+<div id="gallery">
+<nav class="chapters" aria-label="Ракурсы квартиры">
+ <div class="jump"><a href="#zone-01">Гостиная</a><a href="#zone-02">Посадка</a><a href="#zone-03">У входа</a><a href="#zone-04">На диване</a><a href="#zone-05">За компьютером</a><a href="#zone-06">За столом</a><a href="#zone-07">На кухне</a><a href="#zone-08">Ванная</a></div>
+ <select id="where" aria-label="Выбрать группу"><option value="zone-01" data-first="0">Гостиная</option><option value="zone-02" data-first="4">Посадка</option><option value="zone-03" data-first="6">У входа</option><option value="zone-04" data-first="12">На диване</option><option value="zone-05" data-first="16">За компьютером</option><option value="zone-06" data-first="20">За столом</option><option value="zone-07" data-first="25">На кухне</option><option value="zone-08" data-first="29">Ванная</option></select>
+ <a class="back" href="#compare">Сравнить ↑</a>
+</nav>
+<section class="chapter" id="zone-01" aria-labelledby="zone-01-title"><div class="line"><h2 id="zone-01-title">Гостиная</h2><span class="range">01 — 04</span></div><div class="grid"><div class="spread" style="--cols:minmax(0,1.30968622fr) minmax(0,1.30968622fr)"><a href="01.png" class="photo" aria-haspopup="dialog"><figure><img src="01.png" alt="Диван со стороны кухни" width="1920" height="1466" loading="eager" draggable="false"><figcaption><span class="index">01</span><span><strong>Диван со стороны кухни</strong><span class="note">Между подлокотниками и тумбой под телевизором остаётся 201,5 см. С учётом края пледа — около двух метров.</span></span></figcaption></figure></a><a href="02.png" class="photo" aria-haspopup="dialog"><figure><img src="02.png" alt="Кровать со стороны кухни" width="1920" height="1466" loading="eager" draggable="false"><figcaption><span class="index">02</span><span><strong>Кровать со стороны кухни</strong><span class="note">Матрас 180 × 200 см. От края рамы до тумбы остаётся проход 94 см.</span></span></figcaption></figure></a></div><div class="spread" style="--cols:minmax(0,1.30968622fr) minmax(0,1.30968622fr)"><a href="03.png" class="photo" aria-haspopup="dialog"><figure><img src="03.png" alt="Вечер у окна" width="1920" height="1466" loading="eager" draggable="false"><figcaption><span class="index">03</span><span><strong>Вечер у окна</strong><span class="note">Вид от кабинета. За диваном виден фасад откидной кровати. Ширина всего шкафа с боковыми полками — 235 см.</span></span></figcaption></figure></a><a href="04.png" class="photo" aria-haspopup="dialog"><figure><img src="04.png" alt="Спальня с видом на кухню" width="1920" height="1466" loading="eager" draggable="false"><figcaption><span class="index">04</span><span><strong>Спальня с видом на кухню</strong><span class="note">В разложенном виде кровать выступает от стены на 224,5 см. Кухня остаётся видна из кабинета.</span></span></figcaption></figure></a></div></div></section><section class="chapter" id="zone-02" aria-labelledby="zone-02-title"><div class="line"><h2 id="zone-02-title">Посадка</h2><span class="range">05 — 06</span></div><div class="grid"><div class="spread" style="--cols:minmax(0,1.46031746fr) minmax(0,1.33092224fr)"><a href="45.png" class="photo" aria-haspopup="dialog"><figure><img src="45.png" alt="Два места на диване" width="1472" height="1008" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">05</span><span><strong>Два места на диване</strong><span class="note">Между подлокотниками 191,4 см. Глубина до спинки по центру 58 см, сиденье на высоте 46 см. Подушки сдвинуты в углы.</span></span></figcaption></figure></a><a href="49.png" class="photo" aria-haspopup="dialog"><figure><img src="49.png" alt="Диван со стороны кабинета" width="1472" height="1106" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">06</span><span><strong>Диван со стороны кабинета</strong><span class="note">Передний край сиденья почти вровень с подлокотниками. В торце у кухни оставлено 8 см под собранные портьеры.</span></span></figcaption></figure></a></div></div><aside class="seats" aria-label="Изменение посадки"><div><figure><h3>Было · 44,6 см до спинки</h3><svg viewBox="-3 -4 217 102" width="100%" role="img" aria-label="Было. До спинки 44,6 см" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="5.6" text-anchor="middle" fill="#2d3335"><polygon points="14.95,0.26 196.05,0.26 197.66,0.53 199.02,1.32 199.93,2.5 200.25,3.88 200.25,65.86 199.93,67.25 199.02,68.42 197.66,69.21 196.05,69.48 14.95,69.48 13.34,69.21 11.98,68.42 11.07,67.25 10.75,65.86 10.75,3.88 11.07,2.5 11.98,1.32 13.34,0.53" fill="#cdb59f" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="153.2,0.09 180.44,0.22 185.82,0.64 189.48,1.03 192.25,1.58 194.28,2.47 195.95,3.51 197.5,4.65 198.7,6.17 199.22,8.4 199.71,11.19 200.16,15.29 200.24,35.82 200.04,56.3 199.85,60.53 199.54,63.43 198.48,65.33 197.26,66.83 196.01,68.18 194.4,69.27 192.18,69.99 189.49,70.62 186.04,71.24 180.4,71.36 126.11,71.22 120.49,71.1 116.86,70.66 114.21,70.0 111.94,69.32 110.2,68.32 109.09,66.86 108.1,65.21 107.11,63.28 106.4,60.61 106.28,56.34 106.14,35.82 106.09,15.22 106.62,11.15 107.32,8.49 107.96,6.34 108.76,4.55 110.32,3.41 112.09,2.45 114.12,1.56 116.88,1.0 120.64,0.7 126.09,0.4" fill="#f1e5d6" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="57.8,0.09 85.04,0.22 90.42,0.64 94.08,1.03 96.85,1.58 98.88,2.47 100.55,3.51 102.1,4.65 103.3,6.17 103.82,8.4 104.31,11.19 104.76,15.29 104.84,35.82 104.64,56.3 104.45,60.53 104.14,63.43 103.08,65.33 101.86,66.83 100.61,68.18 99.0,69.27 96.78,69.99 94.09,70.62 90.64,71.24 85.0,71.36 30.71,71.22 25.09,71.1 21.46,70.66 18.81,70.0 16.54,69.32 14.8,68.32 13.69,66.86 12.7,65.21 11.71,63.28 11.0,60.61 10.88,56.34 10.74,35.82 10.69,15.22 11.22,11.15 11.92,8.49 12.56,6.34 13.36,4.55 14.92,3.41 16.69,2.45 18.72,1.56 21.48,1.0 25.24,0.7 30.69,0.4" fill="#f1e5d6" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="153.2,1.28 177.22,1.3 189.91,1.75 192.38,1.98 193.06,2.09 196.7,2.79 198.21,3.25 198.88,3.47 199.22,3.92 200.76,6.75 200.9,8.86 200.95,12.02 200.99,14.07 200.72,19.26 200.47,22.56 200.24,23.5 199.89,23.94 198.41,24.51 195.06,25.69 192.93,25.99 183.22,26.78 177.12,26.79 129.38,26.76 123.51,26.69 113.79,26.17 113.0,26.1 111.02,25.76 110.46,25.54 107.01,23.85 105.85,22.57 105.56,19.27 105.42,16.09 105.26,10.94 105.44,6.74 106.15,5.52 106.5,5.06 108.72,2.95 109.3,2.71 111.26,2.38 119.46,1.55 123.6,1.47 129.49,1.42" fill="#e0cbb8" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="57.8,1.28 81.82,1.3 94.51,1.75 96.98,1.98 97.66,2.09 101.3,2.79 102.81,3.25 103.48,3.47 103.82,3.92 105.36,6.75 105.5,8.86 105.55,12.02 105.59,14.07 105.32,19.26 105.07,22.56 104.84,23.5 104.49,23.94 103.01,24.51 99.66,25.69 97.53,25.99 87.82,26.78 81.72,26.79 33.98,26.76 28.11,26.69 18.39,26.17 17.6,26.1 15.62,25.76 15.06,25.54 11.61,23.85 10.45,22.57 10.16,19.27 10.02,16.09 9.86,10.94 10.04,6.74 10.75,5.52 11.1,5.06 13.32,2.95 13.9,2.71 15.86,2.38 24.06,1.55 28.2,1.47 34.09,1.42" fill="#e0cbb8" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="205.5,0.6 206.7,0.6 208.35,0.89 209.74,1.69 210.67,2.9 211.0,4.32 211.0,70.09 210.67,71.51 209.74,72.71 208.35,73.52 206.7,73.8 205.5,73.8 203.85,73.52 202.46,72.71 201.53,71.51 201.2,70.09 201.2,4.32 201.53,2.9 202.46,1.69 203.85,0.89" fill="#d4baa4" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="4.3,0.6 5.5,0.6 7.15,0.89 8.54,1.69 9.47,2.9 9.8,4.32 9.8,70.09 9.47,71.51 8.54,72.71 7.15,73.52 5.5,73.8 4.3,73.8 2.65,73.52 1.26,72.71 0.33,71.51 0.0,70.09 0.0,4.32 0.33,2.9 1.26,1.69 2.65,0.89" fill="#d4baa4" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="178.61,16.95 181.48,16.99 182.7,17.04 183.64,17.14 185.04,17.47 193.2,20.3 194.27,20.86 194.79,21.42 197.03,24.12 197.11,24.61 197.58,32.61 195.93,34.81 191.02,37.47 172.05,43.61 171.37,43.81 168.76,44.5 162.8,45.83 161.82,45.9 160.69,45.88 159.63,45.79 158.35,45.45 150.64,42.71 148.63,41.83 146.74,40.92 146.15,40.51 145.94,40.05 144.02,32.0 143.95,31.68 143.82,30.64 143.82,30.4 144.47,28.49 144.63,28.32 145.69,27.74 149.04,25.93 151.0,25.26 162.12,21.58 170.63,18.8 171.39,18.6 176.38,17.35 177.7,17.06" fill="#6e8798" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="29.14,16.71 30.25,16.79 31.44,16.93 35.17,17.42 36.04,17.57 37.96,18.15 48.47,21.44 48.88,21.58 57.48,24.32 63.24,26.58 64.39,27.06 64.57,27.15 66.74,28.93 66.92,29.14 67.26,31.31 67.3,31.61 66.54,35.38 64.14,41.01 63.71,41.54 62.75,42.05 55.26,44.67 53.97,44.98 51.03,45.5 50.04,45.65 49.14,45.65 43.41,44.97 42.53,44.74 22.6,38.34 20.23,37.4 15.77,35.45 14.86,34.69 13.9,32.6 13.91,23.91 14.17,23.46 17.66,20.67 18.68,20.08 26.7,17.2 28.02,16.83" fill="#6e8798" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="125.79,26.07 128.38,26.15 138.93,26.58 147.71,26.96 154.78,27.78 155.08,27.86 157.93,29.28 158.08,29.62 158.72,31.75 158.78,32.21 159.14,36.07 158.5,43.57 158.07,44.46 153.98,49.77 153.2,50.53 149.86,52.43 149.22,52.73 148.51,52.88 143.73,53.76 142.99,53.79 122.73,52.87 120.15,52.52 115.37,51.75 115.09,51.64 114.16,51.17 112.76,49.19 112.66,48.87 110.72,40.09 110.66,39.5 110.94,38.8 113.44,34.43 117.83,28.58 118.6,27.72 119.36,27.21 120.22,26.93" fill="#82334c" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><path d="M86.5,26.792V71.359 m-2,-1.5 l4,3 M84.5,25.292l4,3" stroke="#635953" fill="none" stroke-width=".58"/><rect x="72.5" y="44.0755" width="28" height="10" rx="2" fill="#635953"/><text x="86.5" y="50.9755" font-weight="600" fill="white">44,6 см</text><path d="M9.8,76V89 M201.2,76V89 M9.8,86H201.2 M8.3,87.5l3,-3 M199.7,87.5l3,-3" stroke="#4f6068" stroke-width=".4" fill="none"/><rect x="86" y="82" width="39" height="8" fill="#f9f6f0"/><text x="105.5" y="88">191,4 см</text></svg><p>Между подушками <b>43,4 см</b> · Высота сиденья <b>48,5 см</b></p></figure><figure><h3>Стало · 58 см до спинки</h3><svg viewBox="-3 -4 217 102" width="100%" role="img" aria-label="Стало. До спинки 58 см" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="5.6" text-anchor="middle" fill="#2d3335"><polygon points="14.95,0.3 196.05,0.3 197.66,0.58 199.02,1.38 199.93,2.58 200.25,3.99 200.25,67.01 199.93,68.42 199.02,69.62 197.66,70.42 196.05,70.7 14.95,70.7 13.34,70.42 11.98,69.62 11.07,68.42 10.75,67.01 10.75,3.99 11.07,2.58 11.98,1.38 13.34,0.58" fill="#cdb59f" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="153.2,0.3 180.44,0.43 185.82,0.86 189.48,1.27 192.25,1.83 194.28,2.75 195.95,3.82 197.5,4.99 198.7,6.55 199.22,8.85 199.71,11.71 200.16,15.93 200.24,37.05 200.04,58.11 199.85,62.46 199.54,65.44 198.48,67.39 197.26,68.94 196.01,70.33 194.4,71.45 192.18,72.2 189.49,72.84 186.04,73.48 180.4,73.6 126.11,73.46 120.49,73.34 116.86,72.88 114.21,72.2 111.94,71.5 110.2,70.48 109.09,68.97 108.1,67.28 107.11,65.29 106.4,62.54 106.28,58.15 106.14,37.05 106.09,15.86 106.62,11.68 107.32,8.93 107.96,6.73 108.76,4.88 110.32,3.71 112.09,2.72 114.12,1.81 116.88,1.23 120.64,0.93 126.09,0.62" fill="#f1e5d6" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="57.8,0.3 85.04,0.43 90.42,0.86 94.08,1.27 96.85,1.83 98.88,2.75 100.55,3.82 102.1,4.99 103.3,6.55 103.82,8.85 104.31,11.71 104.76,15.93 104.84,37.05 104.64,58.11 104.45,62.46 104.14,65.44 103.08,67.39 101.86,68.94 100.61,70.33 99.0,71.45 96.78,72.2 94.09,72.84 90.64,73.48 85.0,73.6 30.71,73.46 25.09,73.34 21.46,72.88 18.81,72.2 16.54,71.5 14.8,70.48 13.69,68.97 12.7,67.28 11.71,65.29 11.0,62.54 10.88,58.15 10.74,37.05 10.69,15.86 11.22,11.68 11.92,8.93 12.56,6.73 13.36,4.88 14.92,3.71 16.69,2.72 18.72,1.81 21.48,1.23 25.24,0.93 30.69,0.62" fill="#f1e5d6" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="153.2,0.35 177.73,0.37 190.65,0.67 193.06,0.84 196.7,1.28 197.38,1.37 198.88,1.67 199.22,1.88 200.76,3.68 200.9,4.7 200.99,8.0 200.72,11.29 200.47,13.08 200.24,13.67 199.89,13.88 198.41,14.24 195.55,14.84 195.06,14.94 192.93,15.12 183.86,15.59 177.64,15.6 129.38,15.57 122.88,15.53 113.0,15.2 111.02,14.98 110.46,14.89 107.01,13.83 106.62,13.63 105.85,13.09 105.56,11.29 105.42,8.98 105.26,5.7 105.44,3.67 106.15,2.89 106.5,2.67 107.72,1.94 108.72,1.33 109.3,1.24 111.26,1.02 116.04,0.72 118.81,0.54 119.46,0.53 123.6,0.48 129.49,0.45" fill="#e0cbb8" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="57.8,0.35 82.33,0.37 95.25,0.67 97.66,0.84 101.3,1.28 101.98,1.37 103.48,1.67 103.82,1.88 105.36,3.68 105.5,4.7 105.59,8.0 105.32,11.29 105.07,13.08 104.84,13.67 104.49,13.88 103.01,14.24 100.15,14.84 99.66,14.94 97.53,15.12 88.46,15.59 82.24,15.6 33.98,15.57 27.48,15.53 17.6,15.2 15.62,14.98 15.06,14.89 11.61,13.83 11.22,13.63 10.45,13.09 10.16,11.29 10.02,8.98 9.86,5.7 10.04,3.67 10.75,2.89 11.1,2.67 12.32,1.94 13.32,1.33 13.9,1.24 15.86,1.02 20.64,0.72 23.41,0.54 24.06,0.53 28.2,0.48 34.09,0.45" fill="#e0cbb8" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="205.5,0.6 206.7,0.6 208.35,0.89 209.74,1.69 210.67,2.9 211.0,4.32 211.0,70.09 210.67,71.51 209.74,72.71 208.35,73.52 206.7,73.8 205.5,73.8 203.85,73.52 202.46,72.71 201.53,71.51 201.2,70.09 201.2,4.32 201.53,2.9 202.46,1.69 203.85,0.89" fill="#d4baa4" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="4.3,0.6 5.5,0.6 7.15,0.89 8.54,1.69 9.47,2.9 9.8,4.32 9.8,70.09 9.47,71.51 8.54,72.71 7.15,73.52 5.5,73.8 4.3,73.8 2.65,73.52 1.26,72.71 0.33,71.51 0.0,70.09 0.0,4.32 0.33,2.9 1.26,1.69 2.65,0.89" fill="#d4baa4" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="22.9,12.5 23.41,12.53 25.11,12.73 34.69,13.84 42.55,14.86 47.5,15.78 48.68,16.02 51.1,17.06 51.35,17.2 51.7,18.83 51.71,19.09 51.69,21.32 50.83,25.22 50.63,25.61 48.23,27.73 47.73,28.01 44.95,28.77 44.49,28.84 39.65,28.93 21.63,26.59 19.41,26.22 19.23,26.19 14.98,25.34 14.18,25.01 13.99,24.89 12.82,23.62 12.55,22.88 12.23,17.89 12.32,17.58 12.68,17.2 14.49,15.39 17.01,13.06 17.49,12.74 18.01,12.59 18.62,12.56 19.66,12.54" fill="#6e8798" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><polygon points="189.71,12.5 191.71,12.82 192.28,12.92 193.08,13.09 193.58,13.37 196.05,15.55 196.27,15.95 197.19,17.84 197.31,18.15 197.59,24.33 197.53,24.51 195.63,25.88 191.38,27.24 174.77,29.29 172.19,29.54 168.01,29.76 167.52,29.76 166.64,29.61 166.19,29.5 165.76,29.22 164.23,28.18 161.3,25.81 160.98,25.5 160.91,25.23 160.36,19.15 160.62,18.15 161.1,16.63 161.29,16.52 165.29,15.34 165.45,15.31 176.38,13.71 183.75,12.78 188.64,12.5" fill="#82334c" stroke="#5e4537" stroke-opacity=".71" stroke-width=".34"/><path d="M86.5,15.6V73.6 m-2,-1.5 l4,3 M84.5,14.1l4,3" stroke="#773248" fill="none" stroke-width=".58"/><rect x="72.5" y="39.599999999999994" width="28" height="10" rx="2" fill="#773248"/><text x="86.5" y="46.49999999999999" font-weight="600" fill="white">58 см</text><path d="M9.8,76V89 M201.2,76V89 M9.8,86H201.2 M8.3,87.5l3,-3 M199.7,87.5l3,-3" stroke="#4f6068" stroke-width=".4" fill="none"/><rect x="86" y="82" width="39" height="8" fill="#f9f6f0"/><text x="105.5" y="88">191,4 см</text></svg><p>Между подушками <b>108,6 см</b> · Высота сиденья <b>46,1 см</b></p></figure></div><p>Вид сверху в одном масштабе. Сиденье выдвинуто на 2,2 см, спинка стала тоньше, а две подушки сдвинуты к подлокотникам. Глубина измерена от переднего края до спинки без учёта проминания ткани. Плед на схеме скрыт.</p></aside></section><section class="chapter" id="zone-03" aria-labelledby="zone-03-title"><div class="line"><h2 id="zone-03-title">У входа</h2><span class="range">07 — 12</span></div><div class="grid"><div class="spread" style="--cols:minmax(0,1.03954802fr) minmax(0,1.16088328fr)"><a href="31.png" class="photo" aria-haspopup="dialog"><figure><img src="31.png" alt="С порога квартиры" width="1472" height="1416" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">07</span><span><strong>С порога квартиры</strong><span class="note">Глаза на высоте 173 см. Слева ниша для верхней одежды, справа дверь в ванную. В конце коридора видно окно кухни.</span></span></figcaption></figure></a><a href="48.png" class="photo" aria-haspopup="dialog"><figure><img src="48.png" alt="С банкетки" width="1472" height="1268" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">08</span><span><strong>С банкетки</strong><span class="note">Высота глаз 122 см. Вид вдоль прихожей в сторону гостиной.</span></span></figcaption></figure></a></div><div class="spread" style="--cols:minmax(0,0.76025641fr) minmax(0,0.80000000fr)"><a href="08.png" class="photo" aria-haspopup="dialog"><figure><img src="08.png" alt="Взгляд на входную дверь" width="1186" height="1560" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">09</span><span><strong>Взгляд на входную дверь</strong><span class="note">Для шкафа в нише шириной 198 см предусмотрено по 1 см на подгонку с каждой стороны.</span></span></figcaption></figure></a><a href="15.png" class="photo" aria-haspopup="dialog"><figure><img src="15.png" alt="Ниша с подсветкой" width="1248" height="1560" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">10</span><span><strong>Ниша с подсветкой</strong><span class="note">Дубовые рейки, банкетка и ящики для мелочей рядом с входом.</span></span></figcaption></figure></a></div><div class="spread" style="--cols:minmax(0,1.36044362fr) minmax(0,1.36044362fr)"><a href="33.png" class="photo" aria-haspopup="dialog"><figure><img src="33.png" alt="Из прихожей в гостиную" width="1472" height="1082" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">11</span><span><strong>Из прихожей в гостиную</strong><span class="note">Высота глаз 173 см. Справа рабочее кресло и диван, слева тумба с телевизором.</span></span></figcaption></figure></a><a href="50.png" class="photo" aria-haspopup="dialog"><figure><img src="50.png" alt="Из прихожей в спальню" width="1472" height="1082" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">12</span><span><strong>Из прихожей в спальню</strong><span class="note">Та же точка после раскладывания кровати. Путь на кухню проходит вдоль телевизора.</span></span></figcaption></figure></a></div></div></section><section class="chapter" id="zone-04" aria-labelledby="zone-04-title"><div class="line"><h2 id="zone-04-title">На диване</h2><span class="range">13 — 16</span></div><div class="grid"><div class="spread" style="--cols:minmax(0,1.51129363fr) minmax(0,1.49898167fr)"><a href="34.png" class="photo" aria-haspopup="dialog"><figure><img src="34.png" alt="Перед телевизором" width="1472" height="974" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">13</span><span><strong>Перед телевизором</strong><span class="note">Глаза на высоте 120 см. Прямо перед собой видно экран, витрины и электрический очаг.</span></span></figcaption></figure></a><a href="35.png" class="photo" aria-haspopup="dialog"><figure><img src="35.png" alt="Поворот к окну" width="1472" height="982" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">14</span><span><strong>Поворот к окну</strong><span class="note">Взгляд с дивана в сторону обеденного стола и холодильника.</span></span></figcaption></figure></a></div><div class="spread" style="--cols:minmax(0,1.46906188fr) minmax(0,1.49898167fr)"><a href="36.png" class="photo" aria-haspopup="dialog"><figure><img src="36.png" alt="Поворот к прихожей" width="1472" height="1002" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">15</span><span><strong>Поворот к прихожей</strong><span class="note">С другого места на диване видно, как стекло отделяет кабинет от гостиной.</span></span></figcaption></figure></a><a href="46.png" class="photo" aria-haspopup="dialog"><figure><img src="46.png" alt="С кровати перед сном" width="1472" height="982" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">16</span><span><strong>С кровати перед сном</strong><span class="note">Высота глаз 116 см. Вид на телевизор, если полулежать с опорой на подушки.</span></span></figcaption></figure></a></div></div></section><section class="chapter" id="zone-05" aria-labelledby="zone-05-title"><div class="line"><h2 id="zone-05-title">За компьютером</h2><span class="range">17 — 20</span></div><div class="grid"><div class="spread" style="--cols:minmax(0,1.49898167fr) minmax(0,1.44881890fr)"><a href="37.png" class="photo" aria-haspopup="dialog"><figure><img src="37.png" alt="Перед мониторами" width="1472" height="982" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">17</span><span><strong>Перед мониторами</strong><span class="note">Высота глаз 126 см. Три монитора над столом 150 × 80 см.</span></span></figcaption></figure></a><a href="38.png" class="photo" aria-haspopup="dialog"><figure><img src="38.png" alt="Поворот из кресла к окну" width="1472" height="1016" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">18</span><span><strong>Поворот из кресла к окну</strong><span class="note">Взгляд мимо спинки кресла через стеклянную перегородку. Справа диван, слева телевизор.</span></span></figcaption></figure></a></div><div class="spread" style="--cols:minmax(0,1.44881890fr) minmax(0,0.80000000fr)"><a href="39.png" class="photo" aria-haspopup="dialog"><figure><img src="39.png" alt="Из кресла вечером" width="1472" height="1016" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">19</span><span><strong>Из кресла вечером</strong><span class="note">Тот же вид с разложенной кроватью. Видно, какая часть комнаты остаётся открытой.</span></span></figcaption></figure></a><a href="14.png" class="photo" aria-haspopup="dialog"><figure><img src="14.png" alt="У шкафа" width="1280" height="1600" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">20</span><span><strong>У шкафа</strong><span class="note">Узкая консоль с зеркалом и бордовым пуфом.</span></span></figcaption></figure></a></div></div></section><section class="chapter" id="zone-06" aria-labelledby="zone-06-title"><div class="line"><h2 id="zone-06-title">За столом</h2><span class="range">21 — 25</span></div><div class="grid"><div class="spread" style="--cols:minmax(0,1.28000000fr) minmax(0,1.42912621fr)"><a href="05.png" class="photo" aria-haspopup="dialog"><figure><img src="05.png" alt="Кухня на двоих" width="1472" height="1150" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">21</span><span><strong>Кухня на двоих</strong><span class="note">Белая кухня справа. Слева холодильник и кофейная ниша. По обеим сторонам стола предусмотрено примерно по 52,5 см до столешниц.</span></span></figcaption></figure></a><a href="40.png" class="photo" aria-haspopup="dialog"><figure><img src="40.png" alt="С места у окна" width="1472" height="1030" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">22</span><span><strong>С места у окна</strong><span class="note">Высота глаз 123 см. Отсюда видно всю квартиру до входной двери.</span></span></figcaption></figure></a></div><div class="spread" style="--cols:minmax(0,1.39923954fr) minmax(0,1.35045872fr)"><a href="41.png" class="photo" aria-haspopup="dialog"><figure><img src="41.png" alt="С противоположной стороны" width="1472" height="1052" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">23</span><span><strong>С противоположной стороны</strong><span class="note">Вид к окну со второго стула. За столом — тюль и две боковые портьеры.</span></span></figcaption></figure></a><a href="51.png" class="photo" aria-haspopup="dialog"><figure><img src="51.png" alt="За столом лицом к плите" width="1472" height="1090" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">24</span><span><strong>За столом лицом к плите</strong><span class="note">Вид с места у окна на варочную панель, мойку и край дивана.</span></span></figcaption></figure></a></div><div class="spread" style="--cols:minmax(0,1.35045872fr)"><a href="52.png" class="photo" aria-haspopup="dialog"><figure><img src="52.png" alt="За столом лицом к кофейной нише" width="1472" height="1090" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">25</span><span><strong>За столом лицом к кофейной нише</strong><span class="note">Полки открыты со стороны окна. Дневной свет попадает на рабочую поверхность сбоку.</span></span></figcaption></figure></a></div></div></section><section class="chapter" id="zone-07" aria-labelledby="zone-07-title"><div class="line"><h2 id="zone-07-title">На кухне</h2><span class="range">26 — 29</span></div><div class="grid"><div class="spread" style="--cols:minmax(0,1.30960854fr) minmax(0,1.39923954fr)"><a href="42.png" class="photo" aria-haspopup="dialog"><figure><img src="42.png" alt="У мойки" width="1472" height="1124" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">26</span><span><strong>У мойки</strong><span class="note">Высота глаз 173 см. Взгляд вниз на столешницу между мойкой и варочной панелью.</span></span></figcaption></figure></a><a href="43.png" class="photo" aria-haspopup="dialog"><figure><img src="43.png" alt="От плиты в комнату" width="1472" height="1052" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">27</span><span><strong>От плиты в комнату</strong><span class="note">Взгляд стоя из дальнего угла кухни. Видны стул, край стола и проход в гостиную.</span></span></figcaption></figure></a></div><div class="spread" style="--cols:minmax(0,1.25000000fr) minmax(0,1.24006359fr)"><a href="06.png" class="photo" aria-haspopup="dialog"><figure><img src="06.png" alt="Холодильник и кофейная ниша" width="1600" height="1280" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">28</span><span><strong>Холодильник и кофейная ниша</strong><span class="note">Холодильник Tuvio в модели имеет размеры 59,5 × 66 × 200 см. Дверцы выставлены в одну линию с фасадами.</span></span></figcaption></figure></a><a href="12.png" class="photo" aria-haspopup="dialog"><figure><img src="12.png" alt="Подвес над столом" width="1560" height="1258" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">29</span><span><strong>Подвес над столом</strong><span class="note">Цветы из рифлёного стекла. Диаметр композиции 50 см, высота без тросов 30 см.</span></span></figcaption></figure></a></div></div></section><section class="chapter" id="zone-08" aria-labelledby="zone-08-title"><div class="line"><h2 id="zone-08-title">Ванная</h2><span class="range">30 — 31</span></div><div class="grid"><div class="spread" style="--cols:minmax(0,1.10014948fr) minmax(0,1.08033241fr)"><a href="47.png" class="photo" aria-haspopup="dialog"><figure><img src="47.png" alt="С порога ванной" width="1472" height="1338" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">30</span><span><strong>С порога ванной</strong><span class="note">Глаза на высоте 173 см. Слева ванна, по центру умывальник, справа шкаф с жалюзийными дверцами.</span></span></figcaption></figure></a><a href="09.png" class="photo" aria-haspopup="dialog"><figure><img src="09.png" alt="Ниша над чашей" width="1560" height="1444" loading="lazy" decoding="async" draggable="false"><figcaption><span class="index">31</span><span><strong>Ниша над чашей</strong><span class="note">Для зеркального шкафа в модели приняты размеры 50 × 80 × 15 см.</span></span></figcaption></figure></a></div></div></section>
+</div>
+</main>
+<footer><span>Химки · Маяк &nbsp; / &nbsp; Д1 &nbsp; · &nbsp; Эскиз по частичным обмерам</span><a href="#top">Наверх ↑</a></footer></div>
+<dialog aria-labelledby="fullTitle">
+ <div class="bar"><select id="fullGroup" aria-label="Перейти к другой группе"><option value="zone-01" data-first="0">Гостиная</option><option value="zone-02" data-first="4">Посадка</option><option value="zone-03" data-first="6">У входа</option><option value="zone-04" data-first="12">На диване</option><option value="zone-05" data-first="16">За компьютером</option><option value="zone-06" data-first="20">За столом</option><option value="zone-07" data-first="25">На кухне</option><option value="zone-08" data-first="29">Ванная</option></select><div class="menu">
+   <button id="zoom">Масштаб 100%</button><a id="save" download>Скачать PNG</a>
+   <button id="close" aria-label="Закрыть" autofocus><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ </div></div>
+ <div class="viewer" tabindex="0"><img alt="" id="full" draggable="false"></div>
+ <div class="bar"><div aria-live="polite"><strong id="fullTitle"></strong><span class="note" id="fullNote"></span></div>
+  <div class="pager"><button id="prev" aria-label="Предыдущий снимок"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 10H3l6-6m-6 6 6 6"/></svg></button>
+  <span id="counter"></span><button id="next" aria-label="Следующий снимок"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10h14l-6-6m6 6-6 6"/></svg></button></div>
+ </div>
+</dialog>
+<script>
+'use strict';
+const q=s=>document.querySelector(s), list=s=>Array.from(document.querySelectorAll(s));
+const stage=q('.stage'), pos=q('.stage input'), pairs=list('.pair'), angles=list('.angles button'), modes=list('.modes button');
+const controls=list('.controls button');
+const photos=list('.photo'), pop=q('dialog'), full=q('#full'), viewer=q('.viewer'), zoom=q('#zoom');
+let angle=0, current=0;
+const places=list('.chapter'), jumps=list('.jump a'), where=q('#where'), group=q('#fullGroup');
+let seen=-1,pending=false;
+function track(){
+ pending=false;
+ const edge=q('.chapters').getBoundingClientRect().bottom+Math.min(140,innerHeight*.21);
+ let index=0;
+ for(let i=1;i<places.length;i++){
+  if(places[i].getBoundingClientRect().top>edge)break;
+  index=i;
+ }
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)index=places.length-1;
+ if(seen===index)return;
+ seen=index;
+ where.selectedIndex=index;
+ jumps.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(track)}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('pageshow',schedule);
+where.onchange=()=>{
+ const place=places[where.selectedIndex];
+ if(location.hash==='#'+place.id)place.scrollIntoView();else location.hash=place.id;
+};
+group.onchange=()=>show(Number(group.selectedOptions[0].dataset.first));
+track();
+function slide(x){
+ pos.value=x; const v=pos.valueAsNumber;
+ stage.style.setProperty('--edge',v+'%');
+ q('.grip').hidden=(v===0||v===100);
+ modes.forEach(b=>b.setAttribute('aria-pressed',b.dataset.x==='50'?v>0&&v<100:Number(b.dataset.x)===v));
+ pos.setAttribute('aria-valuetext',v===100?'Диван':v===0?'Кровать':'Диван '+v+'%, кровать '+(100-v)+'%');
+}
+function pick(i){
+ if(!pairs[i])return;
+ angle=i;
+ pairs.forEach((pair,k)=>{pair.hidden=i!==k;angles[k].setAttribute('aria-pressed',k===i)});
+ stage.style.setProperty('--r',pairs[i].style.getPropertyValue('--ratio'));
+ const evening=pairs[i].dataset.evening==='1';
+ controls[0].textContent=evening?'Диван днём ↗':'Диван ↗';
+ controls[1].textContent=evening?'Кровать вечером ↗':'Кровать ↗';
+ pos.setAttribute('aria-label',angles[i].textContent+' · Доля вида с диваном');
+ slide(50);
+}
+angles.forEach((b,i)=>b.onclick=()=>pick(i));
+modes.forEach(b=>b.onclick=()=>slide(b.dataset.x));
+pos.oninput=()=>slide(pos.value);
+pick(0);
+function scale(isLarge,x=.5,y=.5){
+ viewer.classList.toggle('zoom',isLarge);
+ zoom.textContent=isLarge?'Вписать в экран':'Масштаб 100%';
+ if(isLarge){
+  viewer.scrollLeft=full.naturalWidth*x-viewer.clientWidth/2;
+  viewer.scrollTop=full.naturalHeight*y-viewer.clientHeight/2;
+ }else viewer.scrollTo(0,0);
+}
+function show(index){
+ current=(index+photos.length)%photos.length;
+ const el=photos[current], src=el.getAttribute('href');
+ group.value=el.closest('.chapter').id;
+ const title=el.querySelector('strong').textContent;
+ full.src=src;full.alt=title;
+ q('#fullTitle').textContent=title;
+ q('#fullNote').textContent=el.querySelector('.note')?.textContent||'';
+ q('#save').href=src;
+ q('#counter').textContent=String(current+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
+ if(!pop.open)pop.showModal();
+ scale(false);
+}
+photos.forEach((a,i)=>a.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();show(i)
+});
+controls[0].onclick=()=>show(Number(pairs[angle].dataset.left));
+controls[1].onclick=()=>show(Number(pairs[angle].dataset.right));
+q('#prev').onclick=()=>show(current-1);
+q('#next').onclick=()=>show(current+1);
+q('#close').onclick=()=>pop.close();
+zoom.onclick=()=>scale(!viewer.classList.contains('zoom'));
+full.onclick=e=>scale(!viewer.classList.contains('zoom'),e.offsetX/full.clientWidth,e.offsetY/full.clientHeight);
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+ if(pop.open){
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}
+ }else if(q('#compare').getBoundingClientRect().bottom>120){
+  if(/^[1-4]$/.test(e.key))pick(Number(e.key)-1);
+  if(e.target!==pos&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+   e.preventDefault();slide(pos.valueAsNumber+(e.key==='ArrowRight'?3:-3))
+  }
+ }
+});
+</script></body></html>

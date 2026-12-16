@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Химки · Маяк — Прогулка по квартире</title>
+<style>
+:root{--paper:#f9f6f0;--ink:#252727;--wine:#782d43;--muted:#625e58;--line:#d6cfc4;
+font:16px/1.48 "Segoe UI Variable","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0 auto;padding:0 clamp(14px,3.5vw,64px);max-width:1810px}
+h1,h2,p,figure{margin:0;font-weight:400}
+button,a{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{font:inherit;background:none;border:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #b9774c;outline-offset:3px}
+header,.brand,nav,.bar,.turns,.location,.papers,footer,.numbers{display:flex;align-items:center}
+header,.bar,.location,footer{justify-content:space-between}
+header,footer{font-size:14px;gap:12px;padding:18px 0}
+header{border-bottom:1px solid var(--line)}
+.brand{font-weight:600;letter-spacing:.03em;gap:14px}
+.mark{color:var(--wine);font:normal 24px/1 Georgia,serif;letter-spacing:-.06em;border-right:1px solid var(--line);padding-right:15px}
+nav{gap:9px}
+nav a,.jump,.turns button,.choices button{border:1px solid var(--line);border-radius:24px;padding:8px 17px;font-weight:550;font-size:14px}
+nav a:hover,.jump:hover,.turns button:hover,.choices button:hover{border-color:var(--wine);color:var(--wine)}
+main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(23px,3.4vw,64px);margin:22px 0 26px;align-items:start}
+article{min-width:0;scroll-margin-top:8px}
+.bar{gap:14px;min-height:76px;margin-bottom:14px}
+.kicker,.numbers,.legend{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:620}
+.kicker{color:var(--wine)}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em}
+h1{font-size:clamp(26px,2.5vw,45px);line-height:1.07;margin:6px 0 3px;hyphens:auto;overflow-wrap:anywhere}
+h2{font-size:clamp(25px,1.9vw,32px)}
+.turns{gap:9px;flex-shrink:0}
+.turns button{width:44px;height:44px;display:grid;place-items:center;padding:0}
+.turns svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7}
+.numbers{font-variant-numeric:tabular-nums;color:var(--muted);gap:8px;letter-spacing:.04em;margin-right:6px}
+#count{color:var(--wine);font-weight:700;font-size:15px}
+.stage{position:relative;overflow:hidden;width:100%;display:block;cursor:zoom-in;touch-action:pan-y pinch-zoom;
+height:clamp(350px,62vh,1060px);height:clamp(350px,62svh,1060px);background:#eae4db;border-radius:4px}
+.stage img,dialog img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.expand,.close{position:absolute;right:12px;top:12px;padding:10px;border-radius:50%;background:rgba(34,30,27,.65);color:white}
+.expand svg{width:18px;height:18px;display:block;stroke:currentColor;stroke-width:1.6;fill:none}
+.close{width:44px;height:44px;font-size:26px;line-height:.85;border:1px solid #ddd8}
+.readout{display:flex;gap:18px;justify-content:space-between;align-items:baseline;margin-top:15px}
+#note{max-width:70ch;color:#433f3a;line-height:1.5}
+#height{font-size:14px;color:var(--wine);font-weight:600;white-space:nowrap}
+.choices{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 0}
+.choices>span{font-size:14px;color:var(--muted);margin-right:6px}
+.choices button[aria-pressed=true],.choices button[aria-pressed=true]:hover{color:white;background:var(--wine);border-color:var(--wine)}
+.jump{display:none}
+aside{width:max-content;max-width:100%;min-width:0;scroll-margin-top:8px}
+.location{gap:10px;min-height:76px;margin-bottom:14px}
+.location p{font-size:14px;color:var(--muted)}
+.papers{gap:clamp(9px,1.3vw,24px);justify-content:center;align-items:center}
+.map{width:clamp(184px,22.5vh,286px);width:clamp(184px,22.5svh,286px);display:block;flex:none;overflow:visible}
+.map:not(.open) .bed,.map.open .sofa{display:none}
+.pin{cursor:pointer;outline:none}
+.pin .dot{fill:#364e60;stroke:white;stroke-width:3}
+.pin:hover .dot,.pin[aria-current=location] .dot{fill:var(--wine)}
+.pin:focus-visible .dot{stroke:#e2983b;stroke-width:6}
+.pin text{fill:white;font:bold 22px "Segoe UI",Arial,sans-serif;text-anchor:middle;pointer-events:none}
+#places{display:grid;grid-template-columns:1fr;gap:2px}
+#places button{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);
+padding:6px 4px;min-height:clamp(41px,5.2svh,56px);font-size:14px;text-align:left}
+#places button span{background:#354d5e;color:white;border-radius:50%;display:grid;place-items:center;width:24px;height:24px;flex-shrink:0;font-size:12px}
+#places button:hover,#places button[aria-current=location]{color:var(--wine)}
+#places button[aria-current=location]{font-weight:650;border-color:var(--wine)}
+#places button[aria-current=location] span,#places button:hover span{background:var(--wine)}
+.legend{margin-top:11px;font-size:11px;letter-spacing:.065em;text-align:center;color:var(--wine)}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+dialog{padding:0;border:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#191816;color:white;touch-action:pan-y pinch-zoom}
+dialog::backdrop{background:#191816}
+body:has(dialog[open]){overflow:hidden}
+dialog .turns{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#191816cd;border-radius:44px;padding:5px;white-space:nowrap}
+dialog .turns button:hover{color:white;border-color:white}
+#bigcaption{font-size:14px;max-width:62vw;white-space:normal;text-align:center;padding:0 4px}
+@media(min-width:961px) and (max-width:1220px){
+ #places{display:none}
+ .location{max-width:222px}.legend{font-size:10px}.map{max-width:225px;margin:auto}
+}
+@media(max-width:960px){
+ body{max-width:830px}main{display:block;margin:12px 0}
+ .stage{height:auto;aspect-ratio:1.34;max-height:69svh}
+ .bar{min-height:66px}.jump{display:inline-flex;justify-content:center;gap:10px;align-items:center;color:var(--wine);margin-top:16px}
+ aside{width:100%;margin:22px auto;border-top:1px solid var(--line);padding:16px 0}
+ .papers{gap:clamp(12px,6vw,62px)}
+ .location{min-height:0;justify-content:center;text-align:center}
+ .map{width:clamp(169px,44vw,230px)}
+ .legend{margin-top:20px}#places button{min-height:43px}footer span:last-child{display:none}
+}
+@media(max-width:620px){
+ .brand{font-size:0;gap:0}.mark{border:0;padding-right:0}header{padding:12px 0}
+ nav a,.choices button,.jump{padding:9px 13px;font-size:13px}
+ h1{font-size:clamp(24px,6.8vw,32px)}.kicker{font-size:10px;letter-spacing:.06em}
+ .bar{gap:6px;margin-bottom:10px;min-height:85px;position:relative}
+ .numbers{position:absolute;top:auto;right:0;bottom:calc(50% + 10px);font-size:11px}
+ .turns{gap:6px}.bar .turns{padding-top:30px}.turns button{height:40px;width:40px}
+ .readout{flex-direction:column-reverse;gap:6px;font-size:15px;margin-top:9px}
+ .choices{gap:6px;margin-top:11px}.choices>span{display:none}
+ .jump{width:100%}.expand{top:6px;right:6px;padding:7px}
+ .papers{gap:10px}.map{width:53%;max-width:211px}
+ #places button{font-size:13px;line-height:1.15;gap:6px;padding:4px 1px}
+}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark">Д1</span>Химки · Маяк</div>
+<nav aria-label="Другие виды"><a href="Альбом.html">Альбом</a><a href="Панорама.html">Панорама 360°</a></nav></header>
+<main>
+<article id="frame">
+<div class="bar">
+<div aria-live="polite" aria-atomic="true"><p class="kicker" id="where"></p><h1 id="title">Прогулка по квартире</h1></div>
+<div class="turns"><div class="numbers"><span id="count">01</span> / 20</div><button type="button" data-dir="-1" aria-label="Предыдущий вид" title="Назад (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L4 12L11 19M4 12H21"/></svg></button>
+<button type="button" data-dir="1" aria-label="Следующий вид" title="Дальше (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5L20 12L13 19M3 12H20"/></svg></button></div>
+</div>
+<figure>
+<button class="stage" id="view" type="button" aria-label="Увеличить изображение">
+<img id="photo" alt="" draggable="false">
+<span class="expand" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg></span>
+</button>
+<figcaption>
+<div id="choices" class="choices" role="group" aria-label="Другие взгляды с этой позиции"></div>
+<div class="readout"><p id="note"></p><span id="height"></span></div>
+</figcaption>
+</figure>
+<button class="jump" type="button" onclick="document.getElementById('plan').scrollIntoView()">Выбрать точку на плане ↓</button>
+</article>
+<aside id="plan"><div class="location"><div><h2>Маршрут по квартире</h2><p>Выберите точку на плане.</p></div></div>
+<div class="papers">
+<svg class="map" viewBox="-22 -1105 398 1194" role="group" aria-label="План с точками обзора">
+<g fill="#625e58" font-size="21" font-weight="600" letter-spacing="3" text-anchor="middle" aria-hidden="true">
+  <text x="158" y="-1067" transform="rotate(-8 158 -1067)">ОКНО</text>
+  <text x="109" y="57">ВХОД</text>
+</g>
+<defs>
+  <radialGradient id="vision" cx="0" cy="0" r="116" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#86243f" stop-opacity=".57"/><stop offset="1" stop-color="#86243f" stop-opacity=".02"/>
+  </radialGradient>
+  <path id="inside" d="M0 0H190V-65H353.5V761.5H338V1061L0 1013Z"/>
+  <clipPath id="outline"><use href="#inside" transform="scale(1 -1)"/></clipPath>
+</defs>
+<g transform="scale(1 -1)" stroke="#ad9178" stroke-width="2" fill="#fffaf3">
+  <use href="#inside" fill="#ede5da" stroke="none"/>
+  <path fill="#d7e2e7" stroke="none" d="M165 0H190V-65H353.5V229H165Z"/>
+  <path fill="#35414a" stroke="none" d="M-12 -12H67V0H0V1013H-12ZM153 -12H190V-77H353.5V-65H202V0H153ZM353.5 -77H365.5V1061H338V761.5H353.5ZM338 305.5H353.5V517.5H338ZM0 198.5H62V304.5H16.5V510.5H0ZM160 0H170V60H160ZM160 130H170V229H353.5V305.5H233V239H160Z"/>
+  <path stroke="#567185" stroke-width="5" d="M-12 1013L338 1061M-12 1025L338 1073M90 1027v12M177 1039v12M263 1050v12M165 60V130"/>
+  <rect x="2" y="1" width="51" height="196" fill="#8299a7"/>
+  <rect x="4" y="3" width="47" height="62" rx="4" fill="#975064"/>
+  <rect x="171.5" y="155" width="181" height="72" rx="3"/>
+  <rect x="177" y="162" width="168" height="58" rx="23" fill="#e5edef"/>
+  <rect x="294" y="8" width="59.5" height="145" fill="#afc3cc"/>
+  <circle cx="319" cy="112" r="21"/>
+  <ellipse cx="240.8" cy="-29.8" rx="19" ry="29"/>
+  <rect x="168" y="306" width="169" height="55.5"/>
+  <path d="M252 306V361.5M168 357H337"/>
+  <rect x="201" y="245.5" width="32" height="55" fill="#d3b697"/>
+  <circle cx="214" cy="273" r="15" fill="#975064"/>
+  <rect x="258" y="363" width="80" height="150" fill="#d7b797"/>
+  <circle cx="221" cy="447" r="28" fill="#8ba2b1"/>
+  <path fill="none" stroke="#38404a" stroke-width="6" d="M305 368L325 413V462L305 508M229 515H338"/>
+  <rect x="35.6" y="529.2" width="181.8" height="220.6" fill="#ddd3c5" stroke="#fffaf3"/>
+  <rect y="513" width="35" height="230"/>
+  <rect x="4" y="555" width="7" height="146" fill="#38404a" stroke="none"/>
+  <rect x="310.3" y="518.5" width="43.2" height="235"/>
+  <path d="M310 538H353.5M310 734H353.5"/>
+  <g class="sofa">
+    <rect x="236.5" y="530.5" width="73.8" height="211" rx="5"/>
+    <path d="M236.5 540H310M236.5 732H310M236.5 636H310M294 540V732"/>
+    <rect x="263" y="554" width="29" height="37" rx="5" fill="#985268" stroke="none"/>
+    <rect x="263" y="677" width="29" height="37" rx="5" fill="#7b919c" stroke="none"/>
+  </g>
+  <g class="bed">
+    <rect x="129" y="541" width="215.6" height="190" rx="3" fill="#c2b2a3"/>
+    <rect x="135.5" y="546" width="200" height="180" rx="7"/>
+    <path d="M286 546V726"/><rect x="150" y="546" width="47" height="180" fill="#975064" stroke="none"/>
+    <rect x="291" y="551" width="40" height="80" rx="8"/><rect x="291" y="641" width="40" height="80" rx="8"/>
+  </g>
+  <path d="M4 757H30M317 757H344" stroke="#812942" stroke-width="6"/>
+  <rect x="2.5" y="769" width="73.5" height="206.5" fill="#d8b896"/>
+  <rect x="2.5" y="769" width="73.5" height="116"/>
+  <rect x="10" y="778" width="66" height="59.5" fill="#ecf2f3" stroke="#617b8a"/>
+  <path d="M2.5 846H76M70 778V837.5"/>
+  <rect x="274.5" y="761.5" width="63.5" height="246" fill="#d8b896"/>
+  <rect x="282" y="827" width="45" height="50" rx="6" fill="#e0e7e9"/>
+  <rect x="280" y="928" width="51" height="59" rx="3" fill="#49545b"/>
+  <g fill="none" stroke="#a8b4ba"><circle cx="293" cy="944" r="8"/><circle cx="317" cy="944" r="8"/><circle cx="293" cy="972" r="8"/><circle cx="317" cy="972" r="8"/></g>
+  <g fill="#839ead"><rect x="163" y="820" width="45" height="49" rx="9"/><rect x="163" y="940" width="45" height="49" rx="9"/></g>
+  <rect x="128.5" y="866.5" width="93.5" height="75" rx="5"/>
+  <path d="M155.5 866.5V941.5"/>
+</g>
+<g clip-path="url(#outline)" pointer-events="none"><path id="viewCone" fill="url(#vision)"/></g>
+<g id="bearing" fill="#782d43" stroke="#fffaf3" stroke-width="3" stroke-linejoin="round" pointer-events="none">
+  <path d="M19 -4H42V-13L65 0L42 13V4H19Z"/>
+</g>
+<g id="pins"></g>
+</svg><div id="places" aria-label="Точки маршрута"></div></div>
+<p id="legend" class="legend"></p>
+</aside>
+</main>
+<footer><span>Д1 &nbsp; / &nbsp; План условный, по частичным обмерам. Высота глаз указана от пола.</span><span>← &nbsp; → &nbsp; Листайте кадры стрелками</span></footer>
+<dialog id="zoom" aria-label="Увеличенное изображение">
+<img id="big" alt="" draggable="false"><button type="button" class="close" aria-label="Закрыть" onclick="this.closest('dialog').close()">×</button>
+<div class="turns"><button data-dir="-1" aria-label="Предыдущий вид">←</button><span id="bigcaption"></span>
+<button data-dir="1" aria-label="Следующий вид">→</button></div>
+</dialog>
+<noscript>Чтобы выбирать виды на плане, включите JavaScript в браузере.</noscript>
+<script>
+'use strict';
+const frames=[{"code":"31","file":"31.png","title":"С порога квартиры","group":"У входа","note":"Слева ниша для верхней одежды, справа дверь в ванную. В конце коридора видно окно кухни.","x":108.9,"y":-15.2,"eye":173,"angle":-88.758,"spread":45.32,"bed":false,"night":false,"stop":0,"name":"Порог","label":"К прихожей"},{"code":"48","file":"48.png","title":"С банкетки","group":"У входа","note":"Вид вдоль прихожей в сторону гостиной.","x":67.4,"y":-67.6,"eye":122,"angle":-57.141,"spread":43.152,"bed":false,"night":false,"stop":1,"name":"Банкетка","label":"В прихожую"},{"code":"33","file":"33.png","title":"Из прихожей в гостиную","group":"У входа","note":"Справа рабочее кресло и диван, слева тумба с телевизором.","x":116.0,"y":-366.0,"eye":173,"angle":-74.814,"spread":43.152,"bed":false,"night":false,"stop":2,"name":"Вход в зал","label":"С диваном"},{"code":"50","file":"50.png","title":"Из прихожей в спальню","group":"У входа","note":"Та же точка после раскладывания кровати. Путь на кухню проходит вдоль телевизора.","x":116.0,"y":-366.0,"eye":173,"angle":-74.814,"spread":43.152,"bed":true,"night":false,"stop":2,"name":"Вход в зал","label":"С кроватью"},{"code":"37","file":"37.png","title":"Перед мониторами","group":"За компьютером","note":"Три монитора над столом 150 × 80 см.","x":217.3,"y":-447.0,"eye":126,"angle":-0.0,"spread":45.32,"bed":false,"night":false,"stop":3,"name":"Кресло","label":"К мониторам"},{"code":"38","file":"38.png","title":"Поворот из кресла к окну","group":"За компьютером","note":"Взгляд мимо спинки кресла через стеклянную перегородку. Справа диван, слева телевизор.","x":226.5,"y":-447.0,"eye":126,"angle":-110.742,"spread":43.755,"bed":false,"night":false,"stop":3,"name":"Кресло","label":"К окну"},{"code":"39","file":"39.png","title":"Из кресла вечером","group":"За компьютером","note":"Тот же вид с разложенной кроватью. Видно, какая часть комнаты остаётся открытой.","x":226.5,"y":-447.0,"eye":126,"angle":-110.742,"spread":43.755,"bed":true,"night":true,"stop":3,"name":"Кресло","label":"Вечером"},{"code":"45","file":"45.png","title":"Два места на диване","group":"Посадка","note":"Между подлокотниками 191,4 см. Глубина до спинки по центру 58 см, сиденье на высоте 46 см. Подушки сдвинуты в углы.","x":56.0,"y":-639.0,"eye":140,"angle":0.646,"spread":44.215,"bed":false,"night":false,"stop":4,"name":"У телевизора","label":"На диван"},{"code":"49","file":"49.png","title":"Диван со стороны кабинета","group":"Посадка","note":"Передний край сиденья почти вровень с подлокотниками. В торце у кухни оставлено 8 см под собранные портьеры.","x":108.0,"y":-474.3,"eye":152,"angle":-46.652,"spread":39.289,"bed":false,"night":false,"stop":5,"name":"Из кабинета","label":"К дивану"},{"code":"34","file":"34.png","title":"Перед телевизором","group":"На диване","note":"Прямо перед собой видно экран, витрины и электрический очаг.","x":280.2,"y":-631.0,"eye":120,"angle":179.576,"spread":40.068,"bed":false,"night":true,"stop":6,"name":"Диван и кровать","label":"На экран"},{"code":"35","file":"35.png","title":"Поворот к окну","group":"На диване","note":"Взгляд с дивана в сторону обеденного стола и холодильника.","x":280.0,"y":-612.0,"eye":120,"angle":-126.097,"spread":41.987,"bed":false,"night":false,"stop":6,"name":"Диван и кровать","label":"К окну"},{"code":"36","file":"36.png","title":"Поворот к прихожей","group":"На диване","note":"С другого места на диване видно, как стекло отделяет кабинет от гостиной.","x":280.0,"y":-662.0,"eye":120,"angle":120.604,"spread":41.987,"bed":false,"night":false,"stop":6,"name":"Диван и кровать","label":"К прихожей"},{"code":"46","file":"46.png","title":"С кровати перед сном","group":"На кровати","note":"Вид на телевизор, если полулежать с опорой на подушки.","x":287.5,"y":-638.0,"eye":116,"angle":177.506,"spread":41.987,"bed":true,"night":true,"stop":6,"name":"Диван и кровать","label":"С кровати"},{"code":"40","file":"40.png","title":"С места у окна","group":"За столом","note":"Отсюда видно всю квартиру до входной двери.","x":185.7,"y":-965.0,"eye":123,"angle":91.698,"spread":43.755,"bed":false,"night":false,"stop":7,"name":"Стул у окна","label":"В комнату"},{"code":"41","file":"41.png","title":"С противоположной стороны","group":"За столом","note":"Вид к окну со второго стула. За столом — тюль и две боковые портьеры.","x":185.7,"y":-844.0,"eye":123,"angle":-103.788,"spread":44.841,"bed":false,"night":false,"stop":8,"name":"Второй стул","label":"К окну"},{"code":"51","file":"51.png","title":"За столом лицом к плите","group":"За столом","note":"Вид с места у окна на варочную панель, мойку и край дивана.","x":185.7,"y":-965.0,"eye":123,"angle":45.463,"spread":43.452,"bed":false,"night":false,"stop":7,"name":"Стул у окна","label":"К плите"},{"code":"52","file":"52.png","title":"За столом лицом к кофейной нише","group":"За столом","note":"Полки открыты со стороны окна. Дневной свет попадает на рабочую поверхность сбоку.","x":185.7,"y":-844.0,"eye":123,"angle":-149.377,"spread":44.683,"bed":false,"night":false,"stop":8,"name":"Второй стул","label":"К кофейной нише"},{"code":"42","file":"42.png","title":"У мойки","group":"На кухне","note":"Взгляд вниз на столешницу между мойкой и варочной панелью.","x":248.7,"y":-849.0,"eye":173,"angle":-51.691,"spread":43.452,"bed":false,"night":false,"stop":9,"name":"Мойка","label":"На столешницу"},{"code":"43","file":"43.png","title":"От плиты в комнату","group":"На кухне","note":"Взгляд стоя из дальнего угла кухни. Видны стул, край стола и проход в гостиную.","x":249.0,"y":-949.0,"eye":173,"angle":113.334,"spread":44.061,"bed":false,"night":false,"stop":10,"name":"Плита","label":"В комнату"},{"code":"47","file":"47.png","title":"С порога ванной","group":"Ванная","note":"Слева ванна, по центру умывальник, справа шкаф с жалюзийными дверцами.","x":195.3,"y":-100.8,"eye":173,"angle":-18.463,"spread":44.37,"bed":false,"night":false,"stop":11,"name":"Ванная","label":"К раковине"}];
+const byId=id=>document.getElementById(id);
+const map=document.querySelector('svg.map'),zoom=byId('zoom'),photo=byId('photo'),stage=byId('view');
+const points=[], select=(p)=>frames.map((v,j)=>v.stop===p?j:-1).filter(j=>j>=0);
+let now=-1;
+function svgNode(kind,attrs){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',kind);
+ Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,value));return el;
+}
+function choose(p){
+ const choices=points[p].indices,k=choices.indexOf(now);
+ show(choices[(k+1)%choices.length]);
+ if(matchMedia('(max-width:960px)').matches)byId('frame').scrollIntoView({block:'start'});
+}
+frames.forEach((v,i)=>{
+ if(points[v.stop])return;
+ const num=v.stop+1,indices=select(v.stop),name=num+' · '+v.name;
+ const pin=svgNode('g',{'class':'pin','role':'button','aria-label':name,tabindex:0});
+ const caption=svgNode('title',{});caption.textContent=name;
+ const glyph=svgNode('text',{x:0,y:7.5});glyph.textContent=num;
+ pin.append(caption,svgNode('circle',{r:29,fill:'transparent'}),svgNode('circle',{r:20,'class':'dot'}),glyph);
+ pin.addEventListener('click',()=>choose(v.stop));
+ pin.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(v.stop)}});
+ byId('pins').append(pin);
+ const btn=document.createElement('button'),number=document.createElement('span');
+ number.textContent=num;btn.append(number,document.createTextNode(v.name));btn.addEventListener('click',()=>choose(v.stop));
+ byId('places').append(btn);
+ points[v.stop]={indices,pin,btn};
+});
+function enlarged(){
+ byId('big').src=frames[now].file;byId('big').alt=frames[now].title;
+ byId('bigcaption').textContent=frames[now].title;
+}
+function show(i,write=true){
+ i=(i+frames.length)%frames.length;
+ const v=frames[i],last=frames[now];now=i;
+ const site=points[v.stop];
+ byId('count').textContent=String(i+1).padStart(2,'0');
+ byId('where').textContent=v.group+'  ·  '+(v.night?'Вечер':'День');
+ byId('title').textContent=photo.alt=v.title;
+ byId('height').textContent='Высота глаз '+v.eye+' см';
+ byId('note').textContent=v.note;
+ byId('legend').textContent='Точка '+(v.stop+1)+' · '+v.name;
+ photo.src=v.file;stage.title='Увеличить · '+v.title;
+ if(zoom.open)enlarged();
+ map.classList.toggle('open',v.bed);
+ points.forEach(({pin,btn,indices},j)=>{
+   const selected=v.stop===j, anchor=selected?v:frames[indices[0]];
+   pin.setAttribute('transform','translate('+anchor.x+' '+anchor.y+')');
+   [pin,btn].forEach(el=>el.setAttribute('aria-current',selected?'location':'false'));
+ });
+ const tr='translate('+v.x+' '+v.y+') rotate('+v.angle+')',angle=v.spread*Math.PI/180;
+ const px=115*Math.cos(angle),py=115*Math.sin(angle);
+ byId('viewCone').setAttribute('transform',tr);
+ byId('viewCone').setAttribute('d','M0 0 L'+px+' '+(-py)+' A115 115 0 0 1 '+px+' '+py+'Z');
+ byId('bearing').setAttribute('transform',tr);
+ const choices=byId('choices');
+ if(!last || last.stop!==v.stop){
+    choices.replaceChildren();choices.hidden=site.indices.length===1;
+    const caption=document.createElement('span');caption.textContent='С этой точки';choices.append(caption);
+    site.indices.forEach(k=>{
+      const opt=document.createElement('button');opt.textContent=frames[k].label;opt.title=frames[k].title;
+      opt.addEventListener('click',()=>show(k));choices.append(opt);
+    });
+ }
+ choices.querySelectorAll('button').forEach((opt,n)=>opt.setAttribute('aria-pressed',String(site.indices[n]===i)));
+ if(write){try{history.replaceState(null,'','#'+v.code)}catch{}}
+}
+document.querySelectorAll('button[data-dir]').forEach(btn=>btn.addEventListener('click',()=>show(now+Number(btn.dataset.dir))));
+function fromHash(){show(Math.max(0,frames.findIndex(v=>'#'+v.code===location.hash)),false)}
+window.addEventListener('hashchange',fromHash);
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ const keys={ArrowLeft:now-1,ArrowRight:now+1,Home:0,End:frames.length-1};
+ if(Object.prototype.hasOwnProperty.call(keys,e.key)){e.preventDefault();show(keys[e.key])}
+});
+let moved=0;
+for(const box of [stage,zoom]){
+ let start=null;
+ box.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ box.addEventListener('touchend',e=>{
+   if(!start||e.touches.length)return;
+   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+   start=null;
+   if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6){moved=Date.now();show(now+(dx<0?1:-1))}
+ },{passive:true});
+}
+stage.addEventListener('click',()=>{if(Date.now()-moved>400){enlarged();zoom.showModal()}});
+byId('big').addEventListener('click',()=>{if(Date.now()-moved>400)zoom.close()});
+fromHash();
+</script></body></html>
